@@ -2669,3 +2669,83 @@ a:focus-visible {
 .project-card[hidden] {
   display: none !important;
 }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.brand:hover {
+    transform: translateY(-2px);
+}
+
+.brand-mark {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #9B8AFF,
+        #635BDE
+    );
+
+    color: white;
+    font-size: 21px;
+    font-weight: 800;
+
+    box-shadow: 0 4px 20px rgba(117, 101, 245, 0.3);
+}
+
+.brand-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.brand-name {
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.brand-dot {
+    color: #A99BFF;
+}
+
+.brand-tagline {
+    color: #85869A;
+    font-size: 10px;
+    letter-spacing: 0.4px;
+}
+/* Fix: prevent "Game development" chip from covering the profile name */
+.chip-game {
+  bottom: 18px;
+  left: -28px;
+}
+
+@media (max-width: 540px) {
+  .chip-game {
+    bottom: 12px;
+    left: -8px;
+  }
+}
+
+/* Ensure the caption text stays legible if badge overlaps on very narrow screens */
+.profile-caption {
+  position: relative;
+  z-index: 5;
+  padding-left: 80px; /* gives the name breathing room from the chip */
+}
+
+@media (max-width: 540px) {
+  .profile-caption {
+    padding-left: 65px;
+  }
+}
