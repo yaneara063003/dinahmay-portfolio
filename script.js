@@ -93,6 +93,53 @@ const themeText = themeToggle?.querySelector('.theme-text');
 const themeColorMeta = document.getElementById('themeColorMeta');
 
 
+/* Lazy-load gameplay video previews */
+
+const gameVideos = document.querySelectorAll(
+    "video[data-game-preview]"
+);
+
+if ("IntersectionObserver" in window) {
+    const videoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            const video = entry.target;
+
+            if (entry.isIntersecting) {
+                if (!video.dataset.loaded) {
+                    video.querySelectorAll("source[data-src]")
+                        .forEach((source) => {
+                            source.src = source.dataset.src;
+                            source.removeAttribute("data-src");
+                        });
+
+                    video.load();
+                    video.dataset.loaded = "true";
+                }
+
+                video.play().catch(() => {});
+            } else {
+                video.pause();
+            }
+        });
+    }, {
+        rootMargin: "250px 0px",
+        threshold: 0.15
+    });
+
+    gameVideos.forEach((video) => {
+        videoObserver.observe(video);
+    });
+} else {
+    gameVideos.forEach((video) => {
+        video.querySelectorAll("source[data-src]").forEach((source) => {
+            source.src = source.dataset.src;
+        });
+
+        video.load();
+        video.play().catch(() => {});
+    });
+}
+
 /* Apply selected theme */
 
 function applyTheme(theme) {
