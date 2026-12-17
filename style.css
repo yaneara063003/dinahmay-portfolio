@@ -1,8 +1,3 @@
-/* ==========================================================
-   DINAH MAY GALLEMA — PORTFOLIO
-   Noir & Burgundy theme
-   Replacement stylesheet — preserves existing HTML hooks
-========================================================== */
 
 :root {
   color-scheme: dark;
@@ -529,4 +524,63 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent-2); outl
 
 .brand-dot {
     color: #D9A7B2 !important;
+}
+
+/* =========================================
+   GAMEPLAY VIDEO GALLERY
+   NOIR & BURGUNDY
+========================================= */
+
+.game-video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px;
+    align-items: stretch;
+}
+
+.game-video-grid .game-card {
+    min-width: 0;
+    height: 100%;
+}
+
+.game-video-grid .game-art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #171116;
+}
+
+.game-video-grid .game-clip,
+.game-video-grid .game-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .5s ease;
+}
+
+.game-video-grid .game-card:hover .game-clip,
+.game-video-grid .game-card:hover .game-art img {
+    transform: scale(1.035);
+}
+
+.game-video-grid .art-label {
+    z-index: 3;
+    background: rgba(18, 16, 18, .86);
+    color: #D9A7B2;
+    border: 1px solid rgba(217, 167, 178, .2);
+    border-radius: 6px;
+}
+
+.game-video-grid .game-card-copy {
+    min-height: 140px;
+}
+
+@media (max-width: 760px) {
+    .game-video-grid {
+        grid-template-columns: 1fr;
+        gap: 19px;
+    }
 }
